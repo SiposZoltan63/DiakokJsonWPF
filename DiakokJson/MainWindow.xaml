@@ -11,5 +11,6 @@
             <ColumnDefinition Width="200px"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
+        <DataGrid x:Name="dataGrid" Grid.Column="1" d:ItemsSource="{d:SampleData ItemCount=5}"/>
     </Grid>
 </Window>

@@ -1,5 +1,6 @@
 ﻿using System.IO;
 using System.Text;
+using System.Text.Json;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -17,6 +18,7 @@ namespace DiakokJson
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Diak> diakok = new List<Diak>();
         public MainWindow()
         {
             InitializeComponent();
@@ -25,6 +27,8 @@ namespace DiakokJson
         private void Load()
         {
             string diakokstring = File.ReadAllText("diakok.json");
+            diakok = JsonSerializer.Deserialize<List<Diak>>(diakokstring);
+            dataGrid.ItemsSource = diakok;
         }
     }
 }
