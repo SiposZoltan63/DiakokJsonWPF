@@ -68,7 +68,18 @@ namespace DiakokJson
 
         private void modosit_Click(object sender, RoutedEventArgs e)
         {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                var d = dataGrid.SelectedItem as Diak;
 
+                d.név.keresztnév = kereszt.Text;
+                d.név.vezetéknév = vezetek.Text;
+                d.telefonszám = telefon.Text;
+                d.emailcím = email.Text;
+                d.zsebpénz = int.Parse(zsebpenz.Text);
+                d.telefonTípus = telefontipus.Text;
+                kiiras();
+            }
         }
 
         private void kivalasztas(object sender, SelectionChangedEventArgs e)
